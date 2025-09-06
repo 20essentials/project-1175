@@ -1,0 +1,128 @@
+---
+import { baseUrl } from '@/utils/functions';
+---
+
+<h1>edit name/email</h1>
+<div class='members'>
+  <table role='grid'>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Subscription</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <img src={baseUrl('/assets/f1.avif')} alt='' />
+        </td>
+        <td>
+          <input aria-label='name' type='text' value='Emily Hoffman' />
+        </td>
+        <td>
+          <input aria-label='email' type='email' value='emhoff3245@msn.com' />
+        </td>
+        <td>Paid</td>
+      </tr>
+      <tr>
+        <td>
+          <img src={baseUrl('/assets/f2.avif')} alt='' />
+        </td>
+        <td>
+          <input aria-label='name' type='text' value='Michel Lewin' />
+        </td>
+        <td>
+          <input aria-label='email' type='email' value='michel@lewin.dev' />
+        </td>
+        <td>Unconfirmed</td>
+      </tr>
+      <tr>
+        <td>
+          <img src={baseUrl('/assets/f3.avif')} alt='' />
+        </td>
+        <td>
+          <input aria-label='name' type='text' value='Tessa Dietrich' />
+        </td>
+        <td>
+          <input aria-label='email' type='email' value='tessa@pixelcraft.com' />
+        </td>
+        <td>Confirmed</td>
+      </tr>
+      <tr>
+        <td>
+          <img src={baseUrl('/assets/f4.avif')} alt='' />
+        </td>
+        <td><input aria-label='name' type='text' value='John Doe' /></td>
+        <td>
+          <input aria-label='email' type='email' value='johnny.doe@me.com' />
+        </td>
+        <td>Paid</td>
+      </tr>
+      <tr>
+        <td>
+          <img src={baseUrl('/assets/f5.avif')} alt='' />
+        </td>
+        <td><input aria-label='name' type='text' value='Niels Grau' /></td>
+        <td>
+          <input aria-label='email' type='email' value='grau@gmail.com' />
+        </td>
+        <td>Pending</td>
+      </tr>
+      <tr>
+        <td>
+          <img src={baseUrl('/assets/f6.avif')} alt='' />
+        </td>
+        <td><input aria-label='name' type='text' value='Nadine Dare' /></td>
+        <td>
+          <input aria-label='email' type='email' value='nadine.says@hey.com' />
+        </td>
+        <td>Unconfirmed</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  import { Pane } from 'tweakpane';
+
+  const config = {
+    theme: 'system',
+    color: 'hsl(200,80%,50%)'
+  };
+
+  const ctrl = new Pane({
+    title: 'Config',
+    expanded: true
+  });
+
+  const update = () => {
+    document.documentElement.dataset.theme = config.theme;
+    document.documentElement.style.setProperty('--accent', config.color);
+  };
+
+  const sync = (event: any) => {
+    if (
+      !document.startViewTransition ||
+      event.target.controller.view.labelElement.innerText !== 'Theme'
+    )
+      return update();
+    document.startViewTransition(() => update());
+  };
+
+  ctrl.addBinding(config, 'color', {
+    label: 'accent'
+  });
+  ctrl.addBinding(config, 'theme', {
+    label: 'Theme',
+    options: {
+      System: 'system',
+      Light: 'light',
+      Dark: 'dark'
+    }
+  });
+
+  ctrl.on('change', sync);
+  update();
+</script>
